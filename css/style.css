@@ -59,7 +59,7 @@ body {
 
 .progress-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
@@ -222,7 +222,7 @@ body {
 
 .steps-overview {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1.5rem;
 }
 
@@ -347,12 +347,6 @@ body {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-}
-
-/* a matriz rola dentro do cartão em vez de alargar a página */
-.qfd-matrix-wrapper,
-.qfd-matrix {
-    max-width: 100%;
 }
 
 .qfd-roof-container {
@@ -1421,7 +1415,7 @@ body {
 
 .legend-items {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1rem;
 }
 
@@ -2324,7 +2318,7 @@ body {
 
 .resultado-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1rem;
 }
 
@@ -2367,7 +2361,7 @@ body {
 /* Cartão de status no topo das páginas (contadores lado a lado) */
 .status-info {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 1rem;
 }
 
@@ -2611,7 +2605,7 @@ body {
 }
 :where(body.page-dashboard .modal-overlay) .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
     margin: 1rem 0;
 }
@@ -2744,7 +2738,7 @@ body {
 
 :where(body.page-requisitos-cliente) .tips-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1.5rem;
     margin-top: 1rem;
 }
@@ -2808,7 +2802,6 @@ body {
 
 :where(body.page-requisitos-cliente) .card-actions {
     display: flex;
-    flex-wrap: wrap;
     gap: 0.5rem;
 }
 
@@ -2942,7 +2935,7 @@ body {
 
 :where(body.page-requisitos-projeto) .legend-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1.5rem;
     margin-top: 1rem;
 }
@@ -3053,7 +3046,7 @@ body {
 
 :where(body.page-correlacao) .correlation-types {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1rem;
 }
 
@@ -3240,7 +3233,7 @@ body {
 
 :where(body.page-correlacao) .legend-items {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 0.5rem;
 }
 
@@ -3327,7 +3320,7 @@ body {
 
 :where(body.page-correlacao) .summary-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 1rem;
     margin-top: 1rem;
 }
@@ -3487,7 +3480,7 @@ body {
     }
 
     :where(body.page-correlacao) .summary-grid {
-        grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     }
 }
 
@@ -4432,113 +4425,13 @@ cursor: pointer;
 }
 
 @media (max-width: 600px) {
-    /* só os ícones (←, →): o texto fica no DOM para leitores de tela */
     .nav-page-actions .btn {
-        padding: 0.45rem 0.65rem;
-        font-size: 0;
-    }
-
-    .nav-page-actions .btn i {
-        font-size: 0.95rem;
+        padding: 0.45rem 0.6rem;
+        font-size: 0.85rem;
     }
 
     .topbar-projeto {
         display: none;
-    }
-
-    .topbar-marca img {
-        height: 28px;
-    }
-}
-
-/* ========================================================================
-   Janelas e menus: nunca maiores que a tela; o conteúdo rola por dentro
-   ======================================================================== */
-
-.topbar-backup .dropdown-menu {
-    left: auto;
-    right: 0;
-    max-width: calc(100vw - 16px);
-    max-height: calc(100vh - var(--qfd-topbar) - 16px);
-    max-height: calc(100dvh - var(--qfd-topbar) - 16px);
-    overflow-y: auto;
-}
-
-.modal .modal-content,
-.comparison-modal {
-    display: flex;
-    flex-direction: column;
-    max-height: calc(100vh - 40px);
-    max-height: calc(100dvh - 40px);
-}
-
-.modal .modal-content > .modal-header,
-.comparison-modal > .modal-header,
-.comparison-modal > .modal-footer {
-    flex-shrink: 0;
-}
-
-.comparison-modal > .modal-footer {
-    flex-wrap: wrap;
-}
-
-.modal .modal-content > .modal-body,
-.comparison-modal > .modal-body {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-}
-
-.ideia-rapida {
-    max-height: calc(100vh - 32px);
-    max-height: calc(100dvh - 32px);
-    overflow-y: auto;
-}
-
-:where(body.page-correlacao) .correlation-popup {
-    max-height: calc(100dvh - 32px);
-}
-
-:where(body.page-dashboard .modal-overlay) .modal-content {
-    width: min(600px, calc(100vw - 32px));
-}
-
-/* 100% = janela sem a barra de rolagem: a largura não muda com a posição */
-.app-tooltip {
-    max-width: min(420px, calc(100% - 16px));
-    max-height: calc(100% - 16px);
-    overflow: hidden;
-}
-
-@media (max-width: 600px) {
-    .modal,
-    .modal-overlay {
-        padding: 8px;
-    }
-
-    .modal .modal-content,
-    .comparison-modal {
-        width: 100%;
-        max-height: calc(100vh - 16px);
-        max-height: calc(100dvh - 16px);
-    }
-
-    .modal-body,
-    .modal-footer {
-        padding: 14px;
-    }
-
-    .modal-footer .btn {
-        min-width: 0;
-        flex: 1 1 auto;
-    }
-
-    .modal-footer .modal-footer-hint {
-        flex-basis: 100%;
-    }
-
-    .influence-options {
-        grid-template-columns: 1fr;
     }
 }
 
@@ -5106,8 +4999,6 @@ tr.spec-critico > td:first-child {
 
 .escala-valor-cliente {
     display: inline-flex;
-    flex-wrap: wrap;
-    max-width: 100%;
     align-items: center;
     gap: 0.4rem;
     margin-left: 0.6rem;
@@ -5132,7 +5023,7 @@ tr.spec-critico > td:first-child {
 
 .verificacao-criterios {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 0.5rem;
 }
 

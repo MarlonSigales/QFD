@@ -984,43 +984,6 @@ suite('Páginas', () => {
             iframe.remove();
         }
     });
-    test('Telas pequenas: sem rolagem lateral; janelas da comparação e da matriz cabem na tela e rolam por dentro', async () => {
-        criarProjetoExemplo();
-        const cabe = (win, el, rotulo) => {
-            const r = el.getBoundingClientRect();
-            assert(r.top >= -1 && r.left >= -1 && r.bottom <= win.innerHeight + 1 && r.right <= win.innerWidth + 1,
-                `${rotulo} sai da tela (${Math.round(r.left)},${Math.round(r.top)})-(${Math.round(r.right)},${Math.round(r.bottom)})`);
-        };
-        for (const [w, h] of [[360, 640], [1366, 768]]) {
-            for (const [arquivo, abrir, seletor] of [
-                ['../pages/comparacao-cliente.html', d => d.querySelector('#comparison-matrix .matrix-comparison').click(), '.comparison-modal'],
-                ['../pages/matriz-qfd.html', d => d.defaultView.openInfluenceModal(d.querySelector('.influence-cell')), '#influence-modal .modal-content']
-            ]) {
-                const iframe = await carregarPagina(arquivo);
-                try {
-                    Object.assign(iframe.style, { width: w + 'px', height: h + 'px' });
-                    const win = iframe.contentWindow, doc = iframe.contentDocument;
-                    const semAnimacao = doc.createElement('style');
-                    semAnimacao.textContent = '*{animation:none!important;transition:none!important}';
-                    doc.head.appendChild(semAnimacao);
-                    const rotulo = `${arquivo.split('/').pop()} ${w}x${h}`;
-                    assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 1, `${rotulo}: página com rolagem lateral`);
-                    abrir(doc);
-                    const caixa = doc.querySelector(seletor);
-                    cabe(win, caixa, `${rotulo}: janela`);
-                    const corpo = caixa.querySelector('.modal-body');
-                    assert(corpo.scrollHeight <= corpo.clientHeight + 1 || /auto|scroll/.test(win.getComputedStyle(corpo).overflowY),
-                        `${rotulo}: conteúdo cortado sem rolagem`);
-                    caixa.querySelectorAll('button').forEach(b => {
-                        const br = b.getBoundingClientRect(), cr = caixa.getBoundingClientRect();
-                        assert(br.right <= cr.right + 1 && br.left >= cr.left - 1, `${rotulo}: botão "${b.textContent.trim()}" cortado na lateral`);
-                    });
-                } finally {
-                    iframe.remove();
-                }
-            }
-        }
-    });
     test('Requisitos de projeto: registro rápido de ideia (💡) com contador; anexo no relatório', async () => {
         const { rp } = criarProjetoExemplo();
         let iframe = await carregarPagina('../pages/requisitos-projeto.html');

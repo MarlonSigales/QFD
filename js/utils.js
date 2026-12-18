@@ -355,18 +355,12 @@ function showAppTooltip(alvo, e) {
 function positionAppTooltip(e) {
     if (!appTooltipEl || !appTooltipAlvo) return;
     const pad = 14;
-    // mede no canto: a largura (e a altura, pela quebra de linha) depende da posição atual
-    appTooltipEl.style.left = '0px';
-    appTooltipEl.style.top = '0px';
     const w = appTooltipEl.offsetWidth;
     const h = appTooltipEl.offsetHeight;
     let left = e.clientX + pad;
     let top = e.clientY + pad;
-    if (left + w > window.innerWidth - 8) left = e.clientX - w - pad;
-    if (top + h > window.innerHeight - 8) top = e.clientY - h - pad;
-    // sem espaço em nenhum dos lados: encosta na borda, sem sair da tela
-    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
-    top = Math.max(8, Math.min(top, window.innerHeight - h - 8));
+    if (left + w > window.innerWidth - 8) left = Math.max(8, e.clientX - w - pad);
+    if (top + h > window.innerHeight - 8) top = Math.max(8, e.clientY - h - pad);
     appTooltipEl.style.left = left + 'px';
     appTooltipEl.style.top = top + 'px';
 }
